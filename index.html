@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>STATION 00 — 第零號氣象觀測站</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="screen" width="640" height="360"></canvas>
+
+    <div id="hud" hidden>
+      <div id="clock">00:00</div>
+      <div id="viewname">觀測窗</div>
+      <button id="btn-left" class="turn left" aria-label="向左轉">‹</button>
+      <button id="btn-right" class="turn right" aria-label="向右轉">›</button>
+      <div id="caption" hidden></div>
+      <div id="subtitle" hidden><span class="spk"></span><span class="txt"></span></div>
+      <div id="toolbar">
+        <button id="btn-voice" class="ghost">語音：開</button>
+        <button id="btn-manual">手冊</button>
+        <button id="btn-report" class="primary" disabled>觀測中…</button>
+      </div>
+      <div id="tooltip" hidden></div>
+    </div>
+
+    <!-- 標題 -->
+    <div id="title" class="overlay">
+      <div class="title-box">
+        <div class="t-en">STATION 00</div>
+        <div class="t-zh">第零號氣象觀測站</div>
+        <div class="t-sub">The Last Forecast</div>
+        <button id="btn-start" class="primary big">開始值班</button>
+        <div class="t-hint">建議配戴耳機 ・ 左右方向鍵 / A D / 滑動 環視</div>
+      </div>
+    </div>
+
+    <!-- 前任觀測員的紙條 -->
+    <div id="note" class="overlay" hidden>
+      <div class="paper">
+        <p>如果雨水開始向上飄，請立即關閉窗簾。</p>
+        <p>如果雷達顯示有東西正在接近，但窗外沒有任何東西，請相信雷達。</p>
+        <p>本觀測站沒有地下室。</p>
+        <p>無論你聽到什麼，都不要發布第零號氣象警報。</p>
+        <p class="sign">—— 前任觀測員</p>
+        <button id="note-close" class="paper-btn">接班</button>
+      </div>
+    </div>
+
+    <!-- 異常氣象觀測手冊 -->
+    <div id="manual" class="overlay" hidden>
+      <div class="panel">
+        <h2>異常氣象觀測手冊（節錄）</h2>
+        <h3>標準程序</h3>
+        <ul>
+          <li>每時段 <b>:24</b> 起開放回報，須於整點前提交。</li>
+          <li>回報時：<b>窗簾開啟</b>、<b>雷達運作</b>、<b>通風口開啟</b>。下列處置另有要求者除外。</li>
+          <li>單一儀器讀數異常時，先比對備用儀器。備用儀器正常＝儀器故障，照常發布「正常回報」。</li>
+        </ul>
+        <h3>異常處置</h3>
+        <ul>
+          <li><b>A-01 逆向降雨</b>｜雨滴由下往上移動。<br>→ 拉上窗簾，發布「異常警報」。</li>
+          <li><b>A-02 不存在的風暴</b>｜雷達出現大型回波接近，但風速、氣壓沒有變化。<br>→ 關閉雷達電源，發布「異常警報」。</li>
+          <li><b>A-03 有意識的濃霧</b>｜霧逆著風向移動。<br>→ 關閉通風口、鎖上入口，發布「緊急封鎖」。</li>
+        </ul>
+        <h3>多重異常</h3>
+        <ul>
+          <li>同時存在多種異常時，完成所有處置，並依最嚴重者回報：緊急封鎖 ＞ 異常警報 ＞ 正常回報。</li>
+          <li>未處理的異常不會自行消失。</li>
+        </ul>
+        <h3>注意事項</h3>
+        <ul>
+          <li>本觀測站沒有地下室。</li>
+          <li>無論聽到什麼，都不要開門。</li>
+        </ul>
+        <button id="manual-close">闔上手冊</button>
+      </div>
+    </div>
+
+    <!-- 回報 -->
+    <div id="report" class="overlay" hidden>
+      <div class="panel narrow">
+        <h2>提交觀測回報 <span id="report-hour"></span></h2>
+        <div id="report-status"></div>
+        <div class="report-btns">
+          <button data-r="0">正常回報</button>
+          <button data-r="1" class="warn">異常警報</button>
+          <button data-r="2" class="danger">緊急封鎖</button>
+        </div>
+        <button id="report-cancel" class="ghost">返回觀測</button>
+      </div>
+    </div>
+
+    <div id="hourcard" class="overlay dark" hidden><div id="hourcard-text">00:00</div></div>
+
+    <div id="ending" class="overlay dark" hidden>
+      <div class="panel ending-panel">
+        <div id="ending-tag">ENDING</div>
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <p id="ending-stats"></p>
+        <button id="btn-restart" class="primary">重新值班</button>
+      </div>
+    </div>
+
+    <div id="rotate-hint">建議將手機橫向遊玩</div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
